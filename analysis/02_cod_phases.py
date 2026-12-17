@@ -73,6 +73,8 @@ def main() -> None:
 
     p = pd.read_csv(DATA / "player_play.csv",
                     usecols=["nfl_id", "route_ran", "separation_at_pass_forward"]).dropna()
+    pos = pd.read_csv(DATA / "players.csv")
+    p = p[p.nfl_id.isin(pos.loc[pos.nfl_position == "WR", "nfl_id"])]  # tight ends run these drills too
     p["sep_over_route"] = p.separation_at_pass_forward - p.groupby("route_ran") \
         .separation_at_pass_forward.transform("mean")
     game = p.groupby("nfl_id").sep_over_route.agg(["mean", "count"]).rename(

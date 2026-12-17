@@ -3,6 +3,16 @@
 Working repo for our Big Data Bowl 2027 Open Track entry (Kaggle writeup + public notebook,
 deadline 2027-01-06). Code only: competition data is CC BY-NC and is **not** stored here.
 
+## Where it stands (2026-12-17)
+The current argument is in [`writeup/WRITEUP.md`](writeup/WRITEUP.md). Two corrections to the passes logged below:
+
+- **Passes 2-4 mixed tight ends into a sample described as wide receivers** (20 of 53 players). The scripts now keep
+  WRs only. Timed 3-cone vs separation: -0.45 (27 WRs, same sign in all three draft classes), -0.06 in 16 tight ends.
+  Reversal entry speed: +0.37 (32 WRs). The tables of those passes below are the old mixed sample.
+- **"Kept speed gets receivers open" does not survive other games.** Passes 5-8 measured kept speed and separation on the
+  same routes. `analysis/09_trait_or_noise.py` measures them in different halves of a player's games: kept speed repeats
+  (+0.34) but does not go with separation (-0.06, 90% CI -0.24 to +0.12).
+
 ## Question
 Wide receivers are drafted partly on Combine drills. The 2027 data adds 10 Hz tracking of those
 drills (40, 3-cone, shuttle, position route drills). Which Combine movement traits, measured
@@ -99,8 +109,12 @@ python analysis/04_combined.py data/nfl-big-data-bowl-2027
 python analysis/05_game_breaks.py data/nfl-big-data-bowl-2027
 python analysis/06_combine_game_retention.py data/nfl-big-data-bowl-2027
 python analysis/07_coverage_split.py data/nfl-big-data-bowl-2027
+python analysis/08_defender_at_break.py data/nfl-big-data-bowl-2027
+python analysis/09_trait_or_noise.py data/nfl-big-data-bowl-2027
+python analysis/10_by_draft_class.py data/nfl-big-data-bowl-2027
+python writeup/make_figures.py
 ```
-Requires pandas and numpy.
+Requires pandas, numpy and matplotlib.
 
 Design Master Solutions LLC · MIT
 

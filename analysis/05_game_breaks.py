@@ -54,8 +54,8 @@ def break_features(xy: np.ndarray, s: np.ndarray) -> dict | None:
             "turn_deg": turn, "break_frame": i}
 
 
-def season_breaks(path: Path, keys: set) -> list[dict]:
-    """Read one season in chunks, keep only the WR break routes, cut snap -> throw, measure."""
+def season_breaks(path: Path, keys: set, end: str = "pass_forward") -> list[dict]:
+    """Read one season in chunks, keep only the WR break routes, cut snap -> end event, measure."""
     cols = ["game_id", "play_id", "nfl_id", "time", "x", "y", "s", "event"]
     parts = []
     for ch in pd.read_csv(path, usecols=cols, na_values=["NA"], chunksize=4_000_000):
@@ -64,7 +64,7 @@ def season_breaks(path: Path, keys: set) -> list[dict]:
     t = pd.concat(parts)
     ev = t.dropna(subset=["event"]).drop_duplicates(["game_id", "play_id", "event"])
     snap = ev[ev.event == "ball_snap"].set_index(["game_id", "play_id"]).time.rename("t0")
-    thr = ev[ev.event == "pass_forward"].set_index(["game_id", "play_id"]).time.rename("t1")
+    thr = ev[ev.event == end].set_index(["game_id", "play_id"]).time.rename("t1")
     t = t.join(snap, on=["game_id", "play_id"]).join(thr, on=["game_id", "play_id"]).dropna(
         subset=["t0", "t1"])
     t = t[(t.time >= t.t0) & (t.time <= t.t1)].sort_values("time")
