@@ -213,11 +213,9 @@ the one chain the data supports (Combine entry repeats, kept speed does not, kep
 
 ## Kaggle reproduction notebook (`kaggle/`)
 `kaggle/combine-separation.ipynb` clones this repo on Kaggle, finds the attached competition data and
-runs `analysis/01`-`08` in order, printing each summary table. Push with
-`kaggle kernels push -p kaggle` (kernel `designmasterdms/does-the-combine-see-separation`, private until
-the writeup is submitted, then public as the rules require).
+runs `analysis/01`-`10` in order, printing each summary table, then draws the two figures. Push with
+`kaggle kernels push -p kaggle` (public kernel `designmasterdms/does-the-combine-see-separation`).
 
-## Writeup draft (`writeup/`)
-`writeup/WRITEUP.md` is the Kaggle writeup draft (about 1,500 of the 2,000 allowed words) built on the
-chain above; `writeup/chain.png` is drawn from the summary CSVs by
-`python writeup/make_chain.py` (needs pandas and matplotlib, run after `analysis/04`-`08`).
+## Writeup (`writeup/`)
+`writeup/WRITEUP.md` is the submitted Kaggle writeup. Its figures come from the summary CSVs by
+`python writeup/make_figures.py` (run after `analysis/04`-`10`).
